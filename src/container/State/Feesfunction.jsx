@@ -4,7 +4,13 @@ function Feesfunction(props) {
     return (
         <div>
             <h4>
-                Course Fees is : {
+                {/* Course Fees is : {
+                    props.courseFees === 'React JS' ?
+                        '75000' :
+                        '70000'
+                } */}
+
+                {props.courseFees} Fees is : {
                     props.courseFees === 'React JS' ?
                         '75000' :
                         '70000'
