@@ -2,6 +2,9 @@
 import React from 'react';
 import Country from './container/Country/Country';
 import Funcountry from './container/Funcountry/Funcountry';
+import Courses from './container/Courses/Courses';
+import CouFunction from './container/CouFunction/CouFunction';
+
 
 function App(props) {
   return (
@@ -9,7 +12,11 @@ function App(props) {
       <h1>Hello!!</h1>
       {/* <Country /> */}
 
-      <Funcountry />
+      {/* <Funcountry /> */}
+
+      {/* <Courses /> */}
+
+      <CouFunction />
 
     </div>
   );
