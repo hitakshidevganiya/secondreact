@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import Feesclass from '../State/Feesclass';
+import Feesclass from '../Fees/Feesclass';
 
 class Courses extends Component {
 

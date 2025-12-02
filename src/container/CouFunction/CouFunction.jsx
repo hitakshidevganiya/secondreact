@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Feesfunction from '../State/Feesfunction';
+import Feesfunction from '../Fees/Feesfunction';
 
 function CouFunction(props) {
 
