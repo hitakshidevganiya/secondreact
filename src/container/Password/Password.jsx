@@ -10,7 +10,7 @@ function Password(props) {
 
     return (
         <div>
-            <input type={passShow ? "password" : Text} name="pass" id="pass" placeholder='Enter Password' />
+            <input type={passShow ? "password" : "text"} name="pass" id="pass" placeholder='Enter Password' />
             <a href="#">
                 {passShow ? <i class="fa-regular fa-eye" onClick={passwordShow}></i> : <i class="fa-regular fa-eye-slash" onClick={passwordShow}></i>}
             </a>
