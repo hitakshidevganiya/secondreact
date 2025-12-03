@@ -6,6 +6,7 @@ import CouFunction from './container/Courses/CouFunction.jsx';
 import Courses from './container/Courses/Courses.jsx';
 import Count from './container/Counter/Count.jsx';
 import CountFun from './container/Counter/CountFun.jsx';
+import Password from './container/Password/Password.jsx';
 
 
 
@@ -21,7 +22,9 @@ function App(props) {
 
       {/* <Count /> */}
 
-      <CountFun />
+      {/* <CountFun /> */}
+
+      <Password />
 
     </div>
   );
