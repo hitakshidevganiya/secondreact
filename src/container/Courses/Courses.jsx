@@ -7,29 +7,31 @@ class Courses extends Component {
         super(props);
         
         this.state = {
-            name: 'React JS'
-        }
+            selCourse: ''
+        } 
+
     }
 
-    handlename = () => {
-        // console.log('rr');
-
-        this.setState({
-            name: 'UI/UX'
-        })
+    handleSelect = (e) => {
         
+        this.setState({
+            selCourse : e.target.value
+        })
     }
     
 
     render() {
         return (
             <div>
-                <h1>Courses class base</h1>
-                <h2>Course is : {this.state.name}</h2>
+                <select name="" id="" onChange={this.handleSelect}>
+                    <option value="0">--Select Course--</option>
+                    <option value="full_stack">Full Stack Devlopment</option>
+                    <option value="uiux">UI/UX Designing</option>
+                    <option value="graph">Graphics</option>
+                    <option value="python">Python</option>
+                </select>
 
-                <Feesclass courseFees = {this.state.name} />
-
-                <button onClick={this.handlename}>Change</button>
+                <Feesclass coursefees = {this.state.selCourse} />
             </div>
         );
     }

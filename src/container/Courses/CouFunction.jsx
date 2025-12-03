@@ -3,23 +3,25 @@ import Feesfunction from '../Fees/Feesfunction';
 
 function CouFunction(props) {
 
-    const [name , setName] = useState ('React JS');
+    const [selCourse, setSelCourse] = useState('')
 
-    const handlename = () => {
-        // console.log('rr');
+    const handleSelect = (e) => {
+        console.log('hhh', e.target.value);
 
-        setName('UI/UX')
-        
+        setSelCourse(e.target.value)
     }
 
     return (
         <div>
-            <h1>Courses Function Based</h1>
-            <h3>Course is : {name}</h3>
+            <select name="" id="" onChange={handleSelect}>
+                <option value="0">--Select Course--</option>
+                <option value="full_stack">Full Stack Devlopment</option>
+                <option value="uiux">UI/UX Designing</option>
+                <option value="graph">Graphics</option>
+                <option value="python">Python</option>
+            </select>
 
-            <Feesfunction courseFees = {name} />
-
-            <button onClick={handlename}>Change</button>
+            <Feesfunction coursefees = {selCourse} />
         </div>
     );
 }

@@ -2,8 +2,11 @@
 import React from 'react';
 import Country from './container/Country/Country';
 import Funcountry from './container/Funcountry/Funcountry';
-import Courses from './container/Courses/Courses';
-import CouFunction from './container/Courses/CouFunction';
+import CouFunction from './container/Courses/CouFunction.jsx';
+import Courses from './container/Courses/Courses.jsx';
+import Count from './container/Counter/Count.jsx';
+import CountFun from './container/Counter/CountFun.jsx';
+
 
 
 function App(props) {
@@ -14,9 +17,11 @@ function App(props) {
 
       {/* <Funcountry /> */}
 
-      <Courses />
-
       {/* <CouFunction /> */}
+
+      {/* <Count /> */}
+
+      <CountFun />
 
     </div>
   );

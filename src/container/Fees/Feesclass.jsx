@@ -1,22 +1,22 @@
 import React, { Component } from 'react';
 
 class Feesclass extends Component {
+
     render() {
+
+        console.log(this.props.coursefees);
+        
+
+        let feesData = {
+            full_stack: "$500",
+            uiux: "$250",
+            graph: "$300",
+            python: "$400"
+        }
+
         return (
             <div>
-                <h4>
-                    {/* Course Fees is : {
-                        this.props.courseFees === 'React JS' ?
-                        '75000':
-                        '70000'
-                    } */}
-
-                    {this.props.courseFees} Fees is : {
-                        this.props.courseFees === 'React JS' ?
-                            '75000' :
-                            '70000'
-                    }
-                </h4>
+                <h3>{feesData[this.props.coursefees]}</h3>
             </div>
         );
     }

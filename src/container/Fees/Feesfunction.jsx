@@ -1,21 +1,21 @@
 import React from 'react';
 
-function Feesfunction(props) {
+function Feesfunction({coursefees}) {
+    console.log(coursefees);
+
+    let feesData = {
+        full_stack: "$500",
+        uiux: "$250",
+        graph: "$300",
+        python: "$400"
+    }
+
+    console.log(feesData,coursefees, feesData[coursefees]);
+    
+    
     return (
         <div>
-            <h4>
-                {/* Course Fees is : {
-                    props.courseFees === 'React JS' ?
-                        '75000' :
-                        '70000'
-                } */}
-
-                {props.courseFees} Fees is : {
-                    props.courseFees === 'React JS' ?
-                        '75000' :
-                        '70000'
-                }
-            </h4>
+            <h3>Course Fees is : {feesData[coursefees]}</h3>
         </div>
     );
 }
