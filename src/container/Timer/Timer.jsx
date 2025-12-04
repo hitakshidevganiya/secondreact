@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 
 class Timer extends Component {
 
+    //1
     constructor(props) {
         super(props);
 
@@ -23,21 +24,36 @@ class Timer extends Component {
         
     }
 
-
+    //3
     componentDidMount = () => {
         
         console.log("3. componentDidMount");
 
         
-        setInterval(this.tick, 1000)
+        this.timeRef = setInterval(this.tick, 1000)
 
     }
 
-    componentDidUpdate = () => {
+    //5
+    componentDidUpdate = (prevProps, prevState) => {
         console.log("5. componentDidUpdate");
+
+        console.log("Previous value", prevState.time);
+
+        console.log("Current value", this.state.time);
+        
+        
+    }
+
+    //6
+    componentWillUnmount = () => {
+        console.log("6. componentWillUnmount");
+
+        clearInterval(this.timeRef)
         
     }
     
+    //2   //4
     render() {
 
         console.log("2/4.render");

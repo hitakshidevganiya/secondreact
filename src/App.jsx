@@ -9,6 +9,7 @@ import CountFun from './container/Counter/CountFun.jsx';
 import Password from './container/Password/Password.jsx';
 import Passclass from './container/Password/Passclass.jsx';
 import Timer from './container/Timer/Timer.jsx';
+import TimerFunc from './container/Timer/TimerFunc.jsx';
 
 
 
@@ -30,7 +31,9 @@ function App(props) {
 
       {/* <Passclass /> */}
 
-      <Timer />
+      {/* <Timer /> */}
+
+      <TimerFunc />
 
     </div>
   );
