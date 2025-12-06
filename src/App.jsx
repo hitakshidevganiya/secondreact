@@ -11,6 +11,8 @@ import Passclass from './container/Password/Passclass.jsx';
 import Timer from './container/Timer/Timer.jsx';
 import TimerFunc from './container/Timer/TimerFunc.jsx';
 import Products from './container/Products/Products.jsx';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Test1 from './container/Test1/Test1.jsx';
 
 
 
@@ -36,7 +38,9 @@ function App(props) {
 
       {/* <TimerFunc /> */}
 
-      <Products />
+      {/* <Products /> */}
+
+      <Test1 />
 
     </div>
   );
