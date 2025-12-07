@@ -38,9 +38,9 @@ function App(props) {
 
       {/* <TimerFunc /> */}
 
-      {/* <Products /> */}
+      <Products />
 
-      <Test1 />
+      {/* <Test1 /> */}
 
     </div>
   );
