@@ -10,7 +10,8 @@ function Products(props) {
 
     const [productData, setProductdDta] = useState([]);
     const [search, setSearch] = useState('');
-    const [sort, setSort] = useState('')
+    const [sort, setSort] = useState('');
+    const [category, setCategory] = useState('');
 
     const getData = async () => {
         const response = await fetch("https://fakestoreapi.com/products")
@@ -19,20 +20,27 @@ function Products(props) {
         setProductdDta(data);
 
         let uCat = []
+
         data.map((v) => {
             if (!uCat.includes(v.category)) {
                 uCat.push(v.category)
             }
         })
+
+
+        console.log(uCat);
     }
 
-     useEffect(() => {
+    useEffect(() => {
         getData()
     }, [])
 
     console.log(productData);
 
     console.log(search);
+
+    console.log(category);
+
 
     const handlefilter = () => {
 
@@ -54,7 +62,18 @@ function Products(props) {
             fData = fData.sort((a, b) => b.title.localeCompare(a.title))
         }
 
+        fData = fData.filter((v) =>
+            v.category.includes(category)
+        );
+
         console.log(fData);
+
+
+        // if (category === 'men') {
+        //     fData = fData.filter((v) => v.category === category)
+        // }
+
+
 
         return fData;
 
@@ -71,6 +90,15 @@ function Products(props) {
                 <h2 style={{ textAlign: 'center', marginBottom: '2rem', marginTop: '1rem' }}>PRODUCTS</h2>
 
                 <Form>
+
+                    <Form.Select style={{ marginBottom: '1rem' }} aria-label="Default select example" onChange={(e) => setCategory(e.target.value)} >
+                        <option>--Select Category--</option>
+                        <option value="men">Men's clothing</option>
+                        <option value="women">Women's clothing</option>
+                        <option value='jewel'>Jewelery</option>
+                        <option value='elec'>Electronics</option>
+                    </Form.Select>
+
                     <Form.Group className="mb-3" style={{ display: 'flex', gap: '2rem' }} controlId="exampleForm.ControlInput1">
 
                         <Form.Control type="text" placeholder="search" onChange={(e) => setSearch(e.target.value)} />
@@ -82,6 +110,7 @@ function Products(props) {
                             <option value='az'>Title: A To Z</option>
                             <option value='za'>Title: Z To A</option>
                         </Form.Select>
+
 
                     </Form.Group>
                 </Form>
