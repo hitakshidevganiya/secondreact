@@ -25,7 +25,8 @@ function Test1(props) {
 
         console.log(selectCity);
 
-        console.log('hhh');
+        console.log('rrr');
+
 
         if (name === '') {
             setNameErr("Please enter valid name");
@@ -50,8 +51,8 @@ function Test1(props) {
                 setDOBErr("");
             }
             
-            
         }
+        
 
         if (selectCity === "") {
             setCityErr("Please select city")

@@ -16,17 +16,9 @@ function Products(props) {
     const [sort, setSort] = useState('');
     const [key, setKey] = useState('all');
     const [category, setCategory] = useState([]);
-    const [currentPage, setCurrentPage ] = useState(1);
+    const [currentPage, setCurrentPage] = useState(1);
 
-    let itemsPerPage = 5;
 
-    let totlePage = Math.ceil(productData.length / itemsPerPage);
-    console.log(totlePage);
-
-    let page = Array.from({length: totlePage});
-    console.log(page);
-    
-    
 
     const getData = async () => {
         const response = await fetch("https://fakestoreapi.com/products")
@@ -48,14 +40,24 @@ function Products(props) {
     }
 
     useEffect(() => {
-        getData()
+
+        getData();
+
     }, [])
+
+    useEffect(() => {
+
+        setCurrentPage(1);
+
+    }, [search, sort, key])
+
 
     console.log(productData);
 
     console.log(search);
 
     console.log(key, category, category[key]);
+
 
 
     const handlefilter = () => {
@@ -90,21 +92,31 @@ function Products(props) {
 
     }
 
+    console.log(currentPage);
+
+
     const finalData = handlefilter();
     console.log(finalData);
+
+    let itemsPerPage = 5;
+
+    let totlePage = Math.ceil(finalData.length / itemsPerPage);
+    console.log(totlePage);
+
+    let page = Array.from({ length: totlePage });
+    console.log(page);
+
 
     const paginationData = () => {
         let startIndex = (currentPage - 1) * itemsPerPage;
         let lastIndex = startIndex + itemsPerPage;
 
-        const pData = productData.slice(startIndex, lastIndex);
+        const pData = finalData.slice(startIndex, lastIndex);
 
         console.log(startIndex, lastIndex, pData);
 
         return pData;
 
-
-        
     }
 
     const pData = paginationData();
@@ -174,19 +186,19 @@ function Products(props) {
                                 </Card>
                             </Col>
                         )
-                    )
+                        )
                 }
             </Row>
 
-            <Pagination>
+            <Pagination style={{ marginLeft: '25rem'}}>
                 <Pagination.Prev onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} />
                 {
                     page.map((v, i) => (
-                        <Pagination.Item active={currentPage === i+1} onClick={() => setCurrentPage(i+1)}>{i+1}</Pagination.Item>
+                        <Pagination.Item active={currentPage === i + 1} onClick={() => setCurrentPage(i + 1)}>{i + 1}</Pagination.Item>
                     ))
                 }
                 <Pagination.Next onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totlePage} />
-                
+
             </Pagination>
 
         </Container>

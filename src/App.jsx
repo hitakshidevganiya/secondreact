@@ -13,6 +13,7 @@ import TimerFunc from './container/Timer/TimerFunc.jsx';
 import Products from './container/Products/Products.jsx';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Test1 from './container/Test1/Test1.jsx';
+import StudentForm from './container/StudentForm/StudentForm.jsx';
 
 
 
@@ -38,9 +39,11 @@ function App(props) {
 
       {/* <TimerFunc /> */}
 
-      <Products />
+      {/* <Products /> */}
 
       {/* <Test1 /> */}
+
+      <StudentForm />
 
     </div>
   );
