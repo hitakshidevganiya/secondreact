@@ -17,8 +17,6 @@ function Products(props) {
     const [key, setKey] = useState('all');
     const [category, setCategory] = useState([]);
     const [currentPage, setCurrentPage ] = useState(1);
-    const [prevBtn, setPrevBtn] = useState('');
-    const [nextBtn, setNextBtn] = useState('');
 
     let itemsPerPage = 5;
 
@@ -176,18 +174,18 @@ function Products(props) {
                                 </Card>
                             </Col>
                         )
-                        )
+                    )
                 }
             </Row>
 
             <Pagination>
-                <Pagination.Prev onClick={() => setPrevBtn()} />
+                <Pagination.Prev onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} />
                 {
                     page.map((v, i) => (
-                        <Pagination.Item onClick={() => setCurrentPage(i+1)}>{i+1}</Pagination.Item>
+                        <Pagination.Item active={currentPage === i+1} onClick={() => setCurrentPage(i+1)}>{i+1}</Pagination.Item>
                     ))
                 }
-                <Pagination.Next onClick={() => setNextBtn()} />
+                <Pagination.Next onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totlePage} />
                 
             </Pagination>
 
