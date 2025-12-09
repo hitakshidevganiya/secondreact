@@ -16,7 +16,6 @@ function StudentForm(props) {
     }
 
 
-
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log(formData);
@@ -26,7 +25,15 @@ function StudentForm(props) {
         if (formData.name === '') {
             errors.name = "Please enter Name";
         } else {
-            errors.name = "";
+
+            let regRex = /^[a-zA-Z\s]+$/;
+
+            if (regRex.test(formData.name)) {
+                errors.name = "";
+            } else {
+                errors.name = "Please enter valid Name";
+            }
+
         }
 
 
@@ -44,7 +51,7 @@ function StudentForm(props) {
             } else {
                 errors.dob = "";
             }
-            
+
         }
 
         if (formData.city === '') {
@@ -88,7 +95,7 @@ function StudentForm(props) {
                         onChange={handleChange}
                     />
                     <Form.Control.Feedback type="invalid">
-                        {allErrors.dob}
+                        {allErrors?.dob}
                     </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="city">
