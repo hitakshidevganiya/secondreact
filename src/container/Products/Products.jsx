@@ -5,13 +5,30 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Form from 'react-bootstrap/Form';
+import Tab from 'react-bootstrap/Tab';
+import Tabs from 'react-bootstrap/Tabs';
+import Pagination from 'react-bootstrap/Pagination';
 
 function Products(props) {
 
     const [productData, setProductdDta] = useState([]);
     const [search, setSearch] = useState('');
     const [sort, setSort] = useState('');
-    const [category, setCategory] = useState('');
+    const [key, setKey] = useState('all');
+    const [category, setCategory] = useState([]);
+    const [currentPage, setCurrentPage ] = useState(1);
+    const [prevBtn, setPrevBtn] = useState('');
+    const [nextBtn, setNextBtn] = useState('');
+
+    let itemsPerPage = 5;
+
+    let totlePage = Math.ceil(productData.length / itemsPerPage);
+    console.log(totlePage);
+
+    let page = Array.from({length: totlePage});
+    console.log(page);
+    
+    
 
     const getData = async () => {
         const response = await fetch("https://fakestoreapi.com/products")
@@ -25,8 +42,9 @@ function Products(props) {
             if (!uCat.includes(v.category)) {
                 uCat.push(v.category)
             }
-        })
+        });
 
+        setCategory(uCat);
 
         console.log(uCat);
     }
@@ -39,7 +57,7 @@ function Products(props) {
 
     console.log(search);
 
-    console.log(category);
+    console.log(key, category, category[key]);
 
 
     const handlefilter = () => {
@@ -62,17 +80,11 @@ function Products(props) {
             fData = fData.sort((a, b) => b.title.localeCompare(a.title))
         }
 
-        fData = fData.filter((v) =>
-            v.category.includes(category)
-        );
-
         console.log(fData);
 
-
-        // if (category === 'men') {
-        //     fData = fData.filter((v) => v.category === category)
-        // }
-
+        if (key != 'all') {
+            fData = fData.filter((v) => v.category === category[key])
+        }
 
 
         return fData;
@@ -83,6 +95,22 @@ function Products(props) {
     const finalData = handlefilter();
     console.log(finalData);
 
+    const paginationData = () => {
+        let startIndex = (currentPage - 1) * itemsPerPage;
+        let lastIndex = startIndex + itemsPerPage;
+
+        const pData = productData.slice(startIndex, lastIndex);
+
+        console.log(startIndex, lastIndex, pData);
+
+        return pData;
+
+
+        
+    }
+
+    const pData = paginationData();
+
     return (
         <Container>
             <Row>
@@ -90,14 +118,6 @@ function Products(props) {
                 <h2 style={{ textAlign: 'center', marginBottom: '2rem', marginTop: '1rem' }}>PRODUCTS</h2>
 
                 <Form>
-
-                    <Form.Select style={{ marginBottom: '1rem' }} aria-label="Default select example" onChange={(e) => setCategory(e.target.value)} >
-                        <option>--Select Category--</option>
-                        <option value="men">Men's clothing</option>
-                        <option value="women">Women's clothing</option>
-                        <option value='jewel'>Jewelery</option>
-                        <option value='elec'>Electronics</option>
-                    </Form.Select>
 
                     <Form.Group className="mb-3" style={{ display: 'flex', gap: '2rem' }} controlId="exampleForm.ControlInput1">
 
@@ -115,10 +135,28 @@ function Products(props) {
                     </Form.Group>
                 </Form>
 
+                <Tabs
+                    id="controlled-tab-example"
+                    activeKey={key}
+                    onSelect={(k) => setKey(k)}
+                    className="mb-3"
+                >
+                    <Tab eventKey="all" title="All">
+                        All
+                    </Tab>
+                    {
+                        category.map((v, i) => (
+                            <Tab eventKey={i} title={v}>
+                                {v}
+                            </Tab>
+                        ))
+                    }
+                </Tabs>
+
                 {
-                    productData.length === 0 ?
+                    pData.length === 0 ?
                         <p>Loading</p> :
-                        finalData.map((v, i) => (
+                        pData.map((v, i) => (
                             <Col lg="4">
                                 <Card style={{ marginBottom: '2rem' }}>
                                     <Card.Img style={{ height: '20rem', objectFit: 'contain' }} variant="top" src={v.image} />
@@ -138,9 +176,21 @@ function Products(props) {
                                 </Card>
                             </Col>
                         )
-                    )
+                        )
                 }
             </Row>
+
+            <Pagination>
+                <Pagination.Prev onClick={() => setPrevBtn()} />
+                {
+                    page.map((v, i) => (
+                        <Pagination.Item onClick={() => setCurrentPage(i+1)}>{i+1}</Pagination.Item>
+                    ))
+                }
+                <Pagination.Next onClick={() => setNextBtn()} />
+                
+            </Pagination>
+
         </Container>
     );
 }
