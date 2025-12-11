@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Container } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 
+
 function StudentForm(props) {
 
     const [formData, setFormData] = useState({ name: '', dob: '', city: '' })
     const [allErrors, setAllErrors] = useState({})
-    const [validated, setValidated] = useState(false);
+
 
     const handleChange = (e) => {
         console.log(e.target.value, { [e.target.name]: e.target.value });
@@ -22,8 +23,11 @@ function StudentForm(props) {
 
         let errors = {}
 
+        let formErr = false;
+
         if (formData.name === '') {
             errors.name = "Please enter Name";
+            formErr = true;
         } else {
 
             let regRex = /^[a-zA-Z\s]+$/;
@@ -32,6 +36,7 @@ function StudentForm(props) {
                 errors.name = "";
             } else {
                 errors.name = "Please enter valid Name";
+                formErr = true;
             }
 
         }
@@ -39,15 +44,17 @@ function StudentForm(props) {
 
         if (formData.dob === '') {
             errors.dob = "Please enter Date";
+            formErr = true;
         } else {
-            let curDate = new Date();
-            console.log(curDate);
+            // let curDate = new Date();
+            // console.log(curDate);
 
-            let userDate = new Date(formData.dob);
-            console.log(userDate);
+            // let userDate = new Date(formData.dob);
+            // console.log(userDate);
 
-            if (userDate >= curDate) {
+            if (new Date(formData.dob) >= new Date()) {
                 errors.dob = "Please enter valid Date";
+                formErr = true;
             } else {
                 errors.dob = "";
             }
@@ -56,13 +63,21 @@ function StudentForm(props) {
 
         if (formData.city === '') {
             errors.city = "Please enter City";
+            formErr = true;
         } else {
             errors.city = "";
         }
 
         setAllErrors(errors);
 
-        setValidated(true);
+
+        if (!formErr) {
+            setFormData({name: '', dob: '', city: ''});
+            setAllErrors({});
+            e.target.reset();
+        }
+
+        
 
     }
 
@@ -72,15 +87,17 @@ function StudentForm(props) {
 
     return (
         <Container>
-            <Form noValidate validated={validated} onSubmit={handleSubmit}>
+            <Form onSubmit={handleSubmit}>
                 <Form.Group className="mb-3" controlId="name">
                     <Form.Label>Name:</Form.Label>
                     <Form.Control
                         type="text"
                         name='name'
                         placeholder="Enter name"
-                        required
                         onChange={handleChange}
+                        isInvalid={!!allErrors.name}
+                        value={formData.name}
+                        isValid={!allErrors.name && formData.name}
                     />
                     <Form.Control.Feedback type="invalid">
                         {allErrors?.name}
@@ -91,15 +108,18 @@ function StudentForm(props) {
                     <Form.Control
                         type="date"
                         name='dob'
-                        required
                         onChange={handleChange}
+                        isInvalid={!!allErrors.dob} 
+                        value={formData.dob}
+                        isValid={!allErrors.dob && formData.dob}
                     />
                     <Form.Control.Feedback type="invalid">
                         {allErrors?.dob}
                     </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="city">
-                    <Form.Select aria-label="city" name='city' required onChange={handleChange}>
+                    <Form.Label>City:</Form.Label>
+                    <Form.Select aria-label="city" name='city'  onChange={handleChange} isInvalid={!!allErrors.city} value={formData.city} isValid={!allErrors.city && formData.city}>
                         <option value={''}>--Select City--</option>
                         <option value="Surat">Surat</option>
                         <option value="Ahmedabad">Ahmedabad</option>
@@ -110,7 +130,6 @@ function StudentForm(props) {
                     </Form.Control.Feedback>
                 </Form.Group>
                 <Form.Control type='submit'></Form.Control>
-
 
             </Form>
         </Container>
